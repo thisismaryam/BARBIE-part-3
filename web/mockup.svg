@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="100%" height="100%">
+  <rect width="800" height="400" fill="#f7f4ee" />
+  
+  <!-- Phone Mockup -->
+  <rect x="50" y="50" width="200" height="300" rx="20" fill="#fff" stroke="#1d1b26" stroke-width="3" />
+  <text x="150" y="80" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1d1b26" text-anchor="middle">BARBIE</text>
+  
+  <!-- Phone Bubbles -->
+  <rect x="70" y="120" width="100" height="30" rx="10" fill="#2f2a52" />
+  <text x="80" y="140" font-family="sans-serif" font-size="12" fill="#fff">Hello!</text>
+  
+  <rect x="130" y="170" width="100" height="30" rx="10" fill="#fff" stroke="#c9c2b3" />
+  <text x="140" y="190" font-family="sans-serif" font-size="12" fill="#1d1b26">Hi there.</text>
+  
+  <!-- Phone Form -->
+  <text x="70" y="300" font-family="sans-serif" font-size="12" fill="#1d1b26">Message</text>
+  <rect x="70" y="310" width="160" height="20" rx="5" fill="#fff" stroke="#1d1b26" />
+  <rect x="70" y="340" width="160" height="30" rx="5" fill="#b3261e" />
+  <text x="150" y="360" font-family="sans-serif" font-size="14" fill="#fff" text-anchor="middle">Send</text>
+
+  <!-- Laptop Mockup -->
+  <rect x="400" y="50" width="350" height="250" rx="10" fill="#fff" stroke="#1d1b26" stroke-width="3" />
+  <rect x="420" y="70" width="310" height="160" fill="#f7f4ee" />
+  <text x="575" y="95" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1d1b26" text-anchor="middle">BARBIE</text>
+  
+  <!-- Laptop Bubbles -->
+  <rect x="440" y="120" width="120" height="30" rx="10" fill="#2f2a52" />
+  <text x="450" y="140" font-family="sans-serif" font-size="14" fill="#fff">Hello!</text>
+  
+  <rect x="590" y="170" width="120" height="30" rx="10" fill="#fff" stroke="#c9c2b3" />
+  <text x="600" y="190" font-family="sans-serif" font-size="14" fill="#1d1b26">Hi there.</text>
+
+  <!-- Laptop Form -->
+  <text x="420" y="250" font-family="sans-serif" font-size="14" fill="#1d1b26">Message</text>
+  <rect x="480" y="235" width="200" height="25" rx="5" fill="#fff" stroke="#1d1b26" />
+  <rect x="690" y="235" width="60" height="25" rx="5" fill="#b3261e" />
+  <text x="720" y="252" font-family="sans-serif" font-size="14" fill="#fff" text-anchor="middle">Send</text>
+</svg>
