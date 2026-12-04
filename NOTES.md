@@ -22,3 +22,6 @@ I opened the page in Chrome and used the device toolbar (the phone icon) plus th
 ## What the course page tests can and cannot see
 
 The eight checks read `web/index.html` and look for `innerHTML` in `app.js`. They cannot see the JavaScript working (TODOs 4–8), the CSS (TODOs 9–11), the streaming, the Stop button, the broken-stream message or the Retry button. Those I verified by hand: loading `http://localhost:5500`, sending a message, pressing Stop mid-stream, and typing `break` to see the " (stopped)" message and Retry button appear.
+
+## Updates after testing
+Fixed: Stop now ends the reply at once and shows "(stopped)" even if pressed during the thinking dots. Retry does nothing if another reply is already streaming. Enter no longer stops a reply. The thinking dots now pulse to show the page is working.

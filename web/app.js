@@ -7,7 +7,7 @@ const chat = document.querySelector("#chat");
 const button = form.querySelector("button");
 
 let busy = false;     // true while a reply is streaming in
-let stopped = false;  // set to true when the person presses Stop
+let stopReply = null; // calling this ends the current reply at once
 
 // Adds one chat bubble and returns it so a streaming reply can grow inside it.
 // textContent puts words on the page as plain text, never as page code.
@@ -35,7 +35,7 @@ form.addEventListener("submit", async (event) => {
 
   // TODO 7 part 1: while a reply streams, this button is Stop
   if (busy) {
-    stopped = true;
+    stopReply();
     return;
   }
 
@@ -53,41 +53,67 @@ form.addEventListener("submit", async (event) => {
 
 // Streams BARBIE's answer into a new bubble, piece by piece.
 async function streamReply(text) {
-  const bubble = addBubble("friday", "..."); // thinking dots until the first piece
-  let first = true;
+  const bubble = addBubble("friday", "...");
+  bubble.classList.add("waiting"); // the dots pulse until the first piece
+  chat.scrollTop = chat.scrollHeight;
+  let words = "";
+  let stopped = false;
   busy = true;
-  stopped = false;
-
-  // TODO 7 part 2: Send turns into Stop while BARBIE answers
   button.textContent = "Stop";
 
-  // TODO 8: keep the words that arrived if the stream breaks
+  // This promise finishes only when Stop is pressed.
+  const stop = new Promise((resolve) => {
+    stopReply = () => {
+      stopped = true;
+      resolve({ done: true });
+    };
+  });
+
+  // Replaces what the bubble says, following it unless the reader scrolled up.
+  function show(newText) {
+    const wasAtBottom = isAtBottom();
+    bubble.classList.remove("waiting");
+    bubble.textContent = newText;
+    followNewest(wasAtBottom);
+  }
+
   try {
-    // TODO 6: stream the reply
-    for await (const piece of fakeReply(text)) {
-      if (stopped) break;
-      const wasAtBottom = isAtBottom();
-      if (first) {
-        bubble.textContent = "";
-        first = false;
-      }
-      bubble.textContent += piece;
-      followNewest(wasAtBottom);
+    const reply = fakeReply(text);
+    while (true) {
+      // whichever comes first: the next piece, or Stop
+      const next = await Promise.race([reply.next(), stop]);
+      if (stopped || next.done) break;
+      words += next.value;
+      show(words);
+    }
+    if (stopped) {
+      reply.return(); // tells the stand-in to finish; no more pieces are read
+      show((words + " (stopped)").trim());
     }
   } catch (error) {
-    const wasAtBottom = isAtBottom();
-    bubble.textContent += " (stopped)";
-    const retry = document.createElement("button");
-    retry.type = "button";
-    retry.textContent = "Retry";
-    retry.addEventListener("click", () => {
-      retry.remove();
-      streamReply(text);
-    });
-    chat.append(retry);
-    followNewest(wasAtBottom);
+    show((words + " (stopped)").trim());
+    addRetry(text);
   }
 
   busy = false;
   button.textContent = "Send";
 }
+
+function addRetry(text) {
+  const wasAtBottom = isAtBottom();
+  const retry = document.createElement("button");
+  retry.type = "button";
+  retry.textContent = "Retry";
+  retry.addEventListener("click", () => {
+    if (busy) return; // one question at a time
+    retry.remove();
+    streamReply(text);
+  });
+  chat.append(retry);
+  followNewest(wasAtBottom);
+}
+
+// Enter must not stop a reply by accident; only the Stop button does.
+box.addEventListener("keydown", (event) => {
+  if (busy && event.key === "Enter") event.preventDefault();
+});
